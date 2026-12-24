@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDir, '..');
-const dist = path.join(root, 'dist');
-const posts = JSON.parse(fs.readFileSync(path.join(dist, 'assets/blog-posts.json'), 'utf8'));
+const publicRoot = root;
+const posts = JSON.parse(fs.readFileSync(path.join(publicRoot, 'assets/blog-posts.json'), 'utf8'));
 const published = '2026-12-24';
 const site = 'https://moradaprainha.com.br';
 
 if (posts.length !== 30) throw new Error(`Expected 30 articles, found ${posts.length}`);
-fs.mkdirSync(path.join(dist,'blog'), { recursive: true });
+fs.mkdirSync(path.join(publicRoot,'blog'), { recursive: true });
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const href = value => esc(value);
@@ -118,7 +118,7 @@ for (const post of posts) {
   ${foot('../')}
 </body>
 </html>`;
-  fs.writeFileSync(path.join(dist,'blog',`${post.slug}.html`), article);
+  fs.writeFileSync(path.join(publicRoot,'blog',`${post.slug}.html`), article);
 }
 
 const categories = [...new Set(posts.map(post=>post.category))];
@@ -160,9 +160,9 @@ const index = `<!doctype html>
   <script src="../assets/blog.js?v=1" data-posts-url="../assets/blog-posts.json" defer></script>
 </body>
 </html>`;
-fs.writeFileSync(path.join(dist,'blog/index.html'), index);
+fs.writeFileSync(path.join(publicRoot,'blog/index.html'), index);
 
-const sitemapPath = path.join(dist,'sitemap.xml');
+const sitemapPath = path.join(publicRoot,'sitemap.xml');
 const staticUrls = [
   '/',
   ...['cabana-1','cabana-3','cabana-4','cabana-5','cabana-6','studio-1','studio-2','studio-3','studio-4'].map(name=>`/acomodacoes/${name}.html`),

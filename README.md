@@ -1,16 +1,17 @@
 # Morada Prainha
 
-Site estático da Morada Prainha, com páginas de acomodações e o Diário da Morada.
+Site estático da Morada Prainha, pronto para publicação na Hostinger.
 
-## Estrutura
+## Publicação
 
-- `dist/` — arquivos publicados do site, imagens, vídeo, páginas de acomodações e matérias.
-- `scripts/generate-blog.mjs` — gera as páginas das matérias e atualiza o sitemap usando `dist/assets/blog-posts.json`.
+- Os arquivos públicos ficam na raiz do repositório, incluindo o `index.html`.
+- Na Hostinger, use o branch `main`, diretório de origem `./` e diretório raiz `public_html`.
+- O deploy publica os arquivos do site diretamente em `public_html`.
 
 ## Atualizar o blog
 
-1. Edite `dist/assets/blog-posts.json`.
+1. Edite `assets/blog-posts.json`.
 2. Rode `node scripts/generate-blog.mjs`.
-3. Publique o conteúdo de `dist/` no servidor web.
+3. Envie as alterações para o branch `main` e faça o deploy pela Hostinger.
 
-O site não precisa de um processo de build para ser servido: a pasta `dist/` contém os arquivos estáticos prontos.
+O site é estático e não precisa de um processo de build na hospedagem.
