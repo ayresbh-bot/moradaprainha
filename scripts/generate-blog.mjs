@@ -82,19 +82,19 @@ for (const post of posts) {
   <meta name="theme-color" content="#18274b">
   <link rel="icon" href="../assets/morada-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=24">
-  <link rel="stylesheet" href="../assets/blog.css?v=1">
+  <link rel="stylesheet" href="../assets/blog.css?v=2">
   <script type="application/ld+json">${JSON.stringify(articleSchema).replace(/</g,'\\u003c')}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g,'\\u003c')}</script>
 </head>
 <body class="journal-page">
   ${nav('../')}
   <main class="article-shell">
-    <a class="journal-back" href="index.html">Voltar</a>
     <div class="article-breadcrumb"><a href="../index.html">Morada Prainha</a><span aria-hidden="true">/</span><a href="index.html">Diário da Morada</a><span aria-hidden="true">/</span><span>${esc(post.category)}</span></div>
     <header class="article-header">
       <p class="eyebrow">${esc(post.category)} <span>·</span> DIÁRIO DA MORADA</p>
       <h1>${esc(post.title)}</h1>
       <p class="article-dek">${esc(post.excerpt)}</p>
+      <a class="journal-back" href="index.html">Voltar</a>
       <div class="article-byline"><span>Conteúdo da Morada Prainha</span><span>Atualizado em 24 de dezembro de 2026</span></div>
     </header>
     <figure class="article-cover">
@@ -136,16 +136,15 @@ const index = `<!doctype html>
   <meta name="theme-color" content="#18274b">
   <link rel="icon" href="../assets/morada-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=24">
-  <link rel="stylesheet" href="../assets/blog.css?v=1">
+  <link rel="stylesheet" href="../assets/blog.css?v=2">
 </head>
 <body class="journal-page journal-index">
   ${nav('../')}
   <main>
-    <div class="journal-index-back"><a class="journal-back" href="../index.html#acomodacoes">Voltar</a></div>
     <section class="journal-hero">
       <img src="../assets/fotos/silveira-02-praia-e-morros.webp" alt="Praia da Silveira vista do alto, entre o mar e os morros verdes" fetchpriority="high">
       <div class="journal-hero__shade"></div>
-      <div class="journal-hero__content"><p class="eyebrow eyebrow--light">DIÁRIO DA MORADA · GAROPABA, SC</p><h1>Um lugar para<br><em>ir mais fundo.</em></h1><p>Praias, natureza, cultura local e experiências para planejar uma estadia com mais tempo na Praia da Silveira.</p></div>
+      <div class="journal-hero__content"><p class="eyebrow eyebrow--light">DIÁRIO DA MORADA · GAROPABA, SC</p><h1>Um lugar para<br><em>ir mais fundo.</em></h1><p class="journal-hero__description">Praias, natureza, cultura local e experiências para planejar uma estadia com mais tempo na Praia da Silveira.</p><a class="journal-back journal-back--light" href="../index.html#acomodacoes">Voltar</a></div>
     </section>
     <section class="journal-list section-pad" aria-labelledby="journal-list-title">
       <div class="journal-list__heading"><div><p class="eyebrow">INSPIRAÇÃO E GUIAS LOCAIS</p><h2 id="journal-list-title">Garopaba, em detalhes.</h2></div><p>Matérias para descobrir a região e escolher como viver cada dia.</p></div>
