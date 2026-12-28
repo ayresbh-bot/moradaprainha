@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDir, '..');
-const publicRoot = root;
-const posts = JSON.parse(fs.readFileSync(path.join(publicRoot, 'assets/blog-posts.json'), 'utf8'));
+const dist = path.join(root, 'dist');
+const posts = JSON.parse(fs.readFileSync(path.join(dist, 'assets/blog-posts.json'), 'utf8'));
 const published = '2026-12-24';
 const site = 'https://moradaprainha.com.br';
 
 if (posts.length !== 30) throw new Error(`Expected 30 articles, found ${posts.length}`);
-fs.mkdirSync(path.join(publicRoot,'blog'), { recursive: true });
+fs.mkdirSync(path.join(dist,'blog'), { recursive: true });
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const href = value => esc(value);
@@ -106,7 +106,7 @@ for (const post of posts) {
       ${sections}
       ${quote}
       <aside class="article-cta">
-        <p class="eyebrow">MORADA PRAINHA · PRAIA DA SILVEIRA</p>
+        <p class="eyebrow">MORADA PRAINHA · PRAIA DO SILVEIRA</p>
         <p>${esc(post.cta)}</p>
         <a class="button button--dark" href="../index.html#reservas">Consultar disponibilidade</a>
       </aside>
@@ -118,7 +118,7 @@ for (const post of posts) {
   ${foot('../')}
 </body>
 </html>`;
-  fs.writeFileSync(path.join(publicRoot,'blog',`${post.slug}.html`), article);
+  fs.writeFileSync(path.join(dist,'blog',`${post.slug}.html`), article);
 }
 
 const categories = [...new Set(posts.map(post=>post.category))];
@@ -128,7 +128,7 @@ const index = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diário da Morada | Garopaba, natureza e experiências</title>
-  <meta name="description" content="Roteiros, praias, trilhas, cultura local e experiências para planejar uma estadia especial na Praia da Silveira, em Garopaba.">
+  <meta name="description" content="Roteiros, praias, trilhas, cultura local e experiências para planejar uma estadia especial na Praia do Silveira, em Garopaba.">
   <link rel="canonical" href="${site}/blog/">
   <meta property="og:title" content="Diário da Morada | Garopaba">
   <meta property="og:description" content="Ideias e informações para conhecer Garopaba com mais tempo.">
@@ -142,9 +142,9 @@ const index = `<!doctype html>
   ${nav('../')}
   <main>
     <section class="journal-hero">
-      <img src="../assets/fotos/silveira-02-praia-e-morros.webp" alt="Praia da Silveira vista do alto, entre o mar e os morros verdes" fetchpriority="high">
+      <img src="../assets/fotos/silveira-02-praia-e-morros.webp" alt="Praia do Silveira vista do alto, entre o mar e os morros verdes" fetchpriority="high">
       <div class="journal-hero__shade"></div>
-      <div class="journal-hero__content"><p class="eyebrow eyebrow--light">DIÁRIO DA MORADA · GAROPABA, SC</p><h1>Um lugar para<br><em>ir mais fundo.</em></h1><p class="journal-hero__description">Praias, natureza, cultura local e experiências para planejar uma estadia com mais tempo na Praia da Silveira.</p><a class="journal-back journal-back--light" href="../index.html#acomodacoes">Voltar</a></div>
+      <div class="journal-hero__content"><p class="eyebrow eyebrow--light">DIÁRIO DA MORADA · GAROPABA, SC</p><h1>Um lugar para<br><em>ir mais fundo.</em></h1><p class="journal-hero__description">Praias, natureza, cultura local e experiências para planejar uma estadia com mais tempo na Praia do Silveira.</p><a class="journal-back journal-back--light" href="../index.html#acomodacoes">Voltar</a></div>
     </section>
     <section class="journal-list section-pad" aria-labelledby="journal-list-title">
       <div class="journal-list__heading"><div><p class="eyebrow">INSPIRAÇÃO E GUIAS LOCAIS</p><h2 id="journal-list-title">Garopaba, em detalhes.</h2></div><p>Matérias para descobrir a região e escolher como viver cada dia.</p></div>
@@ -159,9 +159,9 @@ const index = `<!doctype html>
   <script src="../assets/blog.js?v=1" data-posts-url="../assets/blog-posts.json" defer></script>
 </body>
 </html>`;
-fs.writeFileSync(path.join(publicRoot,'blog/index.html'), index);
+fs.writeFileSync(path.join(dist,'blog/index.html'), index);
 
-const sitemapPath = path.join(publicRoot,'sitemap.xml');
+const sitemapPath = path.join(dist,'sitemap.xml');
 const staticUrls = [
   '/',
   ...['cabana-1','cabana-3','cabana-4','cabana-5','cabana-6','studio-1','studio-2','studio-3','studio-4'].map(name=>`/acomodacoes/${name}.html`),

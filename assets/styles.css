@@ -226,7 +226,7 @@ h2 em{font-weight:400;color:#7782a1}
 .footer-book{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
 .footer-book .text-link{margin-top:4px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:19px;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.48);font-size:8px;letter-spacing:.13em;text-transform:uppercase}
-.whatsapp-float{position:fixed;right:27px;bottom:26px;z-index:40;width:55px;height:55px;border-radius:50%;background:#2f9c65;display:grid;place-items:center;box-shadow:0 7px 25px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s}
+.whatsapp-float{display:none!important;position:fixed;right:27px;bottom:26px;z-index:40;width:55px;height:55px;border-radius:50%;background:#2f9c65;display:grid;place-items:center;box-shadow:0 7px 25px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s}
 .whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.25)}
 .whatsapp-float svg{width:27px;height:27px;fill:#fff}
 .reveal{opacity:1;transform:none;transition:opacity 1s ease,transform 1.05s cubic-bezier(.2,.7,.2,1)}
